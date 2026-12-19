@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'models/task.dart';
 import 'viewmodels/task_viewmodel.dart';
+import 'views/course_page.dart';
 
 void main() {
   runApp(
@@ -77,9 +78,12 @@ class _HomePageState extends State<HomePage> {
         ),
         actions: [
           IconButton(
-            onPressed: () => _addCourse(context),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const CoursePage()),
+            ),
             icon: const Icon(Icons.school_outlined),
-            tooltip: 'Tambah mata kuliah',
+            tooltip: 'Kelola mata kuliah',
           ),
           const SizedBox(width: 8),
         ],
@@ -313,54 +317,6 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Future<void> _addCourse(BuildContext context) async {
-    String name = '';
-
-    await showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Tambah Mata Kuliah'),
-        content: TextField(
-          autofocus: true,
-          onChanged: (value) => name = value,
-          decoration: const InputDecoration(labelText: 'Nama mata kuliah'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () async {
-              final courseName = name.trim();
-
-              if (courseName.isEmpty) return;
-
-              try {
-                await context.read<TaskViewModel>().addCourse(courseName);
-
-                if (dialogContext.mounted) {
-                  Navigator.pop(dialogContext);
-                }
-              } catch (_) {
-                if (dialogContext.mounted) {
-                  ScaffoldMessenger.of(dialogContext).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Mata kuliah sudah ada atau gagal disimpan.',
-                      ),
-                    ),
-                  );
-                }
-              }
-            },
-            child: const Text('Simpan'),
-          ),
-        ],
       ),
     );
   }
