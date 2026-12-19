@@ -1,48 +1,26 @@
-\# Daftar Anggota Proyek
+\# Daftar Anggota Kelompok
 
 
 
-\*\*Nama Produk:\*\* TaskMate  
+\*\*Nama Produk:\*\* TaskMate
 
-\*\*Pilihan Produk:\*\* B - Pengelola Tugas Kuliah  
+
+
+\*\*Pilihan Produk:\*\* Option B - Pengelola Tugas Kuliah
+
+
 
 \*\*Kelas:\*\* TRPL 2C
 
 
 
-\## Anggota
-
-
-
-| No. | Nama Lengkap | NIM | Kelas |
+| No. | Nama | NIM | Jabatan |
 
 |---|---|---|---|
 
-| 1 | Ayu Nandha Rizkie | 362558302095 | TRPL 2C |
+| 1 | Moch. Rizki Agung | 362558302039 | Ketua |
 
+| 2 | Ayu Nandha Rizkie | 362558302095 | Anggota |
 
-
-\## Kontribusi
-
-
-
-Project TaskMate dikerjakan secara mandiri. Kontribusi selama pengerjaan meliputi:
-
-
-
-1\. Menentukan ide aplikasi dan fitur yang akan dibuat.
-
-2\. Membuat tampilan aplikasi menggunakan Flutter.
-
-3\. Membuat database SQLite untuk menyimpan data mata kuliah dan tugas.
-
-4\. Mengembangkan fitur tambah, lihat, ubah, dan hapus data.
-
-5\. Membuat pencarian, filter, serta penanda tugas yang melewati deadline.
-
-6\. Mengatur perubahan data menggunakan Provider dan arsitektur MVVM.
-
-7\. Melakukan pengujian aplikasi dan memperbaiki kesalahan yang ditemukan.
-
-8\. Membuat README, diagram arsitektur, dan mengunggah project ke GitHub.
+| 3 | Ahmad Ilzam Zauqi Ramadan | 362558302032 | Anggota |
 

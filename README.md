@@ -1,44 +1,55 @@
-# TaskMate
+# TaskMate - Aplikasi Pengelola Tugas Kuliah
 
-TaskMate merupakan aplikasi yang dibuat untuk membantu mahasiswa mencatat dan mengatur tugas kuliah. Melalui aplikasi ini, pengguna bisa menyimpan tugas, memilih mata kuliah, menentukan deadline, dan melihat tugas yang sudah atau belum dikerjakan.
+## Tentang TaskMate
 
-Aplikasi ini dibuat menggunakan Flutter dan bisa digunakan tanpa internet karena data disimpan langsung di HP menggunakan SQLite.
+TaskMate merupakan aplikasi yang dibuat untuk membantu mahasiswa mencatat dan mengatur tugas kuliah. Lewat aplikasi ini, pengguna bisa menambahkan tugas, memilih mata kuliah, mengatur deadline, dan melihat tugas mana yang sudah selesai atau masih harus dikerjakan.
+
+Aplikasi ini dibuat menggunakan Flutter dengan SQLite sebagai tempat penyimpanan data. Jadi, pengguna tetap bisa membuka dan mengelola tugas meskipun HP sedang tidak terhubung ke internet.
+
+## Identitas Kelompok
+
+- **Nama Produk:** TaskMate
+- **Pilihan:** Option B - Pengelola Tugas Kuliah
+- **Kelas:** TRPL 2C
+
+| No. | Nama | NIM | Jabatan |
+|---|---|---|---|
+| 1 | Moch. Rizki Agung | 362558302039 | Ketua |
+| 2 | Ayu Nandha Rizkie | 362558302095 | Anggota |
+| 3 | Ahmad Ilzam Zauqi Ramadan | 362558302032 | Anggota |
 
 ## Fitur TaskMate
 
-Beberapa fitur yang tersedia di aplikasi ini yaitu:
+Di dalam aplikasi TaskMate, ada beberapa fitur yang bisa digunakan:
 
-- Menambahkan dan mengelola mata kuliah.
-- Menambahkan tugas beserta deadline.
+- Menambahkan tugas kuliah.
+- Melihat daftar tugas yang sudah dibuat.
 - Mengubah dan menghapus tugas.
-- Menandai tugas yang sudah selesai.
-- Mencari tugas berdasarkan judul.
-- Memfilter tugas berdasarkan mata kuliah atau status.
-- Menampilkan tanda pada tugas yang sudah melewati deadline tetapi belum selesai.
-- Menyimpan data agar tidak hilang saat aplikasi ditutup.
+- Memilih mata kuliah untuk setiap tugas.
+- Mengatur deadline tugas.
+- Mencari tugas dan memfilter daftar tugas.
+- Melihat tugas yang sudah selesai maupun yang belum selesai.
+- Mengetahui tugas yang sudah melewati deadline.
+- Menyimpan data di HP menggunakan SQLite, sehingga aplikasi bisa digunakan secara offline.
 
 ## Teknologi yang Digunakan
 
-- Flutter sebagai framework aplikasi.
-- Dart sebagai bahasa pemrograman.
-- Provider untuk mengatur perubahan data pada aplikasi.
-- SQLite untuk menyimpan data secara lokal.
-- Sqflite sebagai penghubung aplikasi dengan SQLite.
+Beberapa teknologi yang digunakan untuk membuat TaskMate yaitu:
 
-## Arsitektur Aplikasi
+- **Flutter dan Dart**, untuk membuat tampilan dan menjalankan aplikasi.
+- **Provider**, untuk membantu mengatur perubahan data pada aplikasi.
+- **SQLite**, untuk menyimpan data tugas dan mata kuliah.
+- **sqflite**, untuk menghubungkan aplikasi Flutter dengan database SQLite.
 
-TaskMate menggunakan arsitektur MVVM. Pembagian ini membuat setiap bagian kode punya tugas masing-masing.
+## Struktur dan Alur Aplikasi
 
-- **View:** Bagian yang menampilkan aplikasi dan menerima input pengguna.
-- **ViewModel:** Mengatur data yang digunakan oleh tampilan.
-- **Repository:** Menghubungkan ViewModel dengan database.
-- **Database:** Menangani proses penyimpanan dan pengambilan data dari SQLite.
+Dalam pembuatannya, TaskMate menggunakan pola MVVM. Tujuannya supaya kode lebih teratur dan setiap bagian punya tugas masing-masing.
 
-### Alur Menambahkan Tugas
+Berikut gambaran alur aplikasi TaskMate:
 
 ```mermaid
 flowchart TD
-    A[Pengguna] --> B[View - HomePage]
+    A[User] --> B[View - HomePage]
     B --> C[ViewModel - TaskViewModel]
     C --> D[Repository - TaskRepository]
     D --> E[DatabaseHelper]
@@ -47,106 +58,129 @@ flowchart TD
     E --> D
     D --> C
     C --> B
-    B --> G[Tampilan diperbarui]
 ```
 
-Saat pengguna menambahkan tugas, data akan diteruskan dari HomePage ke TaskViewModel. Selanjutnya, TaskViewModel memanggil TaskRepository untuk menyimpan data melalui DatabaseHelper ke SQLite. Setelah berhasil, daftar tugas diperbarui dan ditampilkan kembali.
+Penjelasan singkatnya:
+
+- **View:** bagian yang menampilkan aplikasi dan menjadi tempat pengguna berinteraksi.
+- **ViewModel:** mengatur data yang ditampilkan dan memberi tahu tampilan ketika ada perubahan.
+- **Repository:** menghubungkan ViewModel dengan bagian database.
+- **Model:** berisi bentuk data yang digunakan, seperti data tugas dan mata kuliah.
+- **DatabaseHelper:** mengurus database, mulai dari membuat tabel sampai menyimpan, mengambil, mengubah, dan menghapus data.
 
 ## Database
 
-TaskMate menggunakan dua tabel yang saling berhubungan, yaitu `courses` dan `tasks`.
+Untuk menyimpan data, TaskMate menggunakan dua tabel, yaitu `courses` dan `tasks`.
 
 ### Tabel courses
 
+Tabel ini digunakan untuk menyimpan daftar mata kuliah.
+
 | Kolom | Tipe Data | Keterangan |
 |---|---|---|
-| id | INTEGER | Primary key |
+| id | INTEGER | Primary Key |
 | name | TEXT | Nama mata kuliah |
 
 ### Tabel tasks
 
+Tabel ini digunakan untuk menyimpan tugas yang dibuat pengguna.
+
 | Kolom | Tipe Data | Keterangan |
 |---|---|---|
-| id | INTEGER | Primary key |
+| id | INTEGER | Primary Key |
 | title | TEXT | Judul tugas |
-| course_id | INTEGER | Foreign key dari tabel courses |
-| deadline | TEXT | Tenggat tugas |
+| course_id | INTEGER | Foreign Key dari tabel courses |
+| deadline | TEXT | Deadline tugas |
 | is_completed | INTEGER | Status tugas |
 
-Tabel `courses` digunakan untuk menyimpan mata kuliah, sedangkan tabel `tasks` digunakan untuk menyimpan tugas. Kolom `course_id` menjadi penghubung antara kedua tabel tersebut.
+Kedua tabel tersebut saling terhubung melalui `course_id`. Jadi, setiap tugas yang ditambahkan bisa dikaitkan dengan mata kuliah tertentu.
+
+Database juga menggunakan aturan `ON DELETE RESTRICT`, supaya mata kuliah yang masih dipakai oleh tugas tidak bisa langsung dihapus. Selain itu, ada `ON UPDATE CASCADE` agar perubahan ID mata kuliah ikut diperbarui pada data tugas yang berhubungan.
 
 ## Cara Menjalankan Aplikasi
 
-Untuk menjalankan project, buka terminal pada folder TaskMate, kemudian jalankan:
+Kalau ingin mencoba TaskMate di laptop atau HP, pastikan Flutter sudah terpasang terlebih dahulu.
+
+1. Clone repository dari GitHub:
+
+```bash
+git clone https://github.com/AL-zam/Flutter_UAS_sistem-pengelola-tugas-.git
+```
+
+2. Masuk ke folder project:
+
+```bash
+cd Flutter_UAS_sistem-pengelola-tugas-
+```
+
+3. Instal dependency yang dibutuhkan:
 
 ```bash
 flutter pub get
+```
+
+4. Jalankan aplikasi:
+
+```bash
 flutter run
 ```
 
-Pastikan perangkat Android sudah terhubung ke komputer jika ingin menjalankan aplikasi langsung di HP.
+## Pengujian
 
-## Pengujian Otomatis
+Setelah aplikasi selesai dibuat, kami melakukan pengujian untuk melihat apakah fitur-fiturnya sudah berjalan dengan baik.
 
-Pengujian otomatis bisa dijalankan menggunakan perintah:
+Pengujian otomatis bisa dijalankan melalui terminal menggunakan perintah:
 
 ```bash
 flutter test
 ```
 
-Ada tiga pengujian yang sudah dibuat:
+Hasil pengujian otomatis: **3 test berhasil dijalankan.**
 
-1. Memeriksa apakah tugas yang sudah melewati deadline dan belum selesai terdeteksi sebagai overdue.
-2. Memeriksa apakah tugas yang sudah selesai tidak dihitung sebagai overdue.
-3. Memeriksa apakah data tugas berhasil disimpan dan dibaca kembali dari SQLite.
+### Hasil Pengujian Manual
 
-Hasil pengujian menunjukkan bahwa ketiga tes berhasil dijalankan.
+Selain menggunakan pengujian otomatis, kami juga mencoba fitur aplikasi secara langsung. Berikut hasilnya:
 
-## Pengujian Manual
-
-Pengujian juga dilakukan langsung pada aplikasi di HP Android.
-
-| No. | Pengujian | Hasil |
+| No. | Fitur yang Diuji | Hasil |
 |---|---|---|
 | 1 | Menambahkan tugas | Berhasil |
-| 2 | Melihat daftar tugas | Berhasil |
-| 3 | Mengubah tugas | Berhasil |
+| 2 | Menampilkan daftar tugas | Berhasil |
+| 3 | Mengedit tugas | Berhasil |
 | 4 | Menghapus tugas | Berhasil |
-| 5 | Mencari tugas | Berhasil |
-| 6 | Menggunakan filter | Berhasil |
-| 7 | Memeriksa penanda overdue | Berhasil |
-| 8 | Menutup dan membuka kembali aplikasi | Berhasil |
-| 9 | Menggunakan aplikasi dalam mode pesawat | Berhasil |
-
-## Penggunaan Offline
-
-Semua data mata kuliah dan tugas disimpan di SQLite pada perangkat. Jadi, fitur utama TaskMate tetap bisa digunakan tanpa koneksi internet. Data yang sudah disimpan juga tetap tersedia ketika aplikasi ditutup dan dibuka kembali.
+| 5 | Mencari dan memfilter tugas | Berhasil |
+| 6 | Melihat status dan deadline tugas | Berhasil |
+| 7 | Menggunakan aplikasi saat mode pesawat aktif | Berhasil |
+| 8 | Menutup dan membuka kembali aplikasi untuk mengecek data | Berhasil |
 
 ## Struktur Folder
 
+Berikut susunan folder utama yang digunakan dalam project TaskMate:
+
 ```text
-lib/
-├── database/
-│   └── database_helper.dart
-├── models/
-│   ├── course.dart
-│   └── task.dart
-├── repositories/
-│   └── task_repository.dart
-├── viewmodels/
-│   └── task_viewmodel.dart
-└── main.dart
-
-test/
-├── database_test.dart
-└── task_test.dart
-
-docs/
-└── arsitektur.md
+TaskMate/
+├── lib/
+│   ├── database/
+│   │   └── database_helper.dart
+│   ├── models/
+│   │   ├── course.dart
+│   │   └── task.dart
+│   ├── repositories/
+│   │   └── task_repository.dart
+│   ├── viewmodels/
+│   │   └── task_viewmodel.dart
+│   └── main.dart
+├── test/
+│   ├── task_test.dart
+│   └── database_test.dart
+├── docs/
+│   ├── arsitektur.md
+│   └── daftar_anggota.md
+├── pubspec.yaml
+└── README.md
 ```
 
-## Link Repository
+## Penutup
 
-Project TaskMate bisa dilihat melalui link GitHub berikut:
+Dengan adanya TaskMate, kami berharap mahasiswa bisa lebih mudah mencatat dan mengatur tugas kuliah. Aplikasi ini juga dilengkapi penyimpanan SQLite, sehingga data tetap tersimpan di perangkat dan bisa diakses tanpa koneksi internet.
 
-https://github.com/ayunandharizkie/TaskMate
+**TaskMate - Pengelola Tugas Kuliah**
