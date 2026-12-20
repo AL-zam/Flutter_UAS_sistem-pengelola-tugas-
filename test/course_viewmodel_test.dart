@@ -5,7 +5,6 @@ import 'package:taskmate/models/task.dart';
 import 'package:taskmate/repositories/task_repository.dart';
 import 'package:taskmate/viewmodels/task_viewmodel.dart';
 
-// Tes perubahan state TaskViewModel setelah data mata kuliah berubah.
 void main() {
   late DatabaseHelper helper;
   late TaskViewModel vm;

@@ -4,8 +4,7 @@ import 'package:taskmate/database/database_helper.dart';
 import 'package:taskmate/models/task.dart';
 import 'package:taskmate/repositories/task_repository.dart';
 
-// Tes CRUD mata kuliah dan integritas relasi pada lapisan data.
-// Memakai database in-memory sehingga terpisah dari database aplikasi.
+
 void main() {
   late DatabaseHelper helper;
   late TaskRepository repository;

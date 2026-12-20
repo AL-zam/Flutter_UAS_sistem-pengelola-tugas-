@@ -15,8 +15,6 @@ class Task {
     this.completed = false,
   });
 
-  // Aturan bisnis: tugas terlambat jika deadline lewat
-  // dan statusnya belum selesai.
   bool get isOverdue => !completed && deadline.isBefore(DateTime.now());
 
   Map<String, dynamic> toMap() => {

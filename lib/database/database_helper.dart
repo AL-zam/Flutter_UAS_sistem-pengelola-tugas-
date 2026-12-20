@@ -9,8 +9,6 @@ class DatabaseHelper {
 
   DatabaseHelper._init(this._fileName);
 
-  /// Membuat instance terpisah (misalnya dengan [inMemoryDatabasePath]) untuk
-  /// pengujian, supaya tes tidak menyentuh database asli aplikasi.
   DatabaseHelper.forTesting(this._fileName);
 
   Future<Database> get database async {
@@ -73,7 +71,6 @@ class DatabaseHelper {
     return db.query('courses', orderBy: 'name ASC');
   }
 
-  /// Daftar mata kuliah beserta jumlah tugas yang memakainya (kolom task_count).
   Future<List<Map<String, dynamic>>> getCoursesWithTaskCount() async {
     final db = await database;
     return db.rawQuery('''
@@ -95,8 +92,6 @@ class DatabaseHelper {
     );
   }
 
-  /// Menghapus mata kuliah. Jika masih dipakai tugas, SQLite menolak lewat
-  /// aturan `ON DELETE RESTRICT` dan melempar [DatabaseException].
   Future<int> deleteCourse(int id) async {
     final db = await database;
     return db.delete('courses', where: 'id = ?', whereArgs: [id]);
@@ -111,8 +106,6 @@ class DatabaseHelper {
     return Sqflite.firstIntValue(rows) ?? 0;
   }
 
-  /// Cek nama mata kuliah yang sudah ada tanpa membedakan huruf besar/kecil.
-  /// [excludeId] dipakai saat mengubah, agar mata kuliah itu sendiri diabaikan.
   Future<bool> courseNameExists(String name, {int? excludeId}) async {
     final db = await database;
     final List<Map<String, dynamic>> rows;

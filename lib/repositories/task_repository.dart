@@ -2,7 +2,6 @@ import '../database/database_helper.dart';
 import '../models/course.dart';
 import '../models/task.dart';
 
-/// Dilempar saat nama mata kuliah sudah dipakai mata kuliah lain.
 class DuplicateCourseException implements Exception {
   final String name;
   DuplicateCourseException(this.name);
@@ -11,7 +10,6 @@ class DuplicateCourseException implements Exception {
   String toString() => 'Mata kuliah "$name" sudah ada.';
 }
 
-/// Dilempar saat mata kuliah akan dihapus tetapi masih dipakai oleh tugas.
 class CourseInUseException implements Exception {
   final int taskCount;
   CourseInUseException(this.taskCount);
@@ -49,8 +47,6 @@ class TaskRepository {
     }
   }
 
-  /// Hapus mata kuliah hanya jika tidak ada tugas yang memakainya. Foreign key
-  /// `ON DELETE RESTRICT` di SQLite menjadi lapis pengaman kedua.
   Future<void> deleteCourse(int id) async {
     final used = await db.countTasksByCourse(id);
     if (used > 0) {
